@@ -467,6 +467,8 @@ ESP8266WebServer/WebServer server;
 <summary>Класс GyverPortal. Парсинг действий</summary>
 
 ```cpp
+int argLength(имя);             // длина текста в полученном значении
+int argLength();
 
 // ================ URI =================
 String uri();                   // адрес текущей страницы
