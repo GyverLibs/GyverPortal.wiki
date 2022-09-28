@@ -396,52 +396,6 @@ void detach();                          // отключить
 // =============== TICK ==============
 bool tick();            // тикер портала. Вернёт true, если портал запущен
 
-// ============== ACTIONS =============
-// =============== FORM ===============
-bool form();                    // вернёт true, если было нажатие на любой submit
-bool form(имя);                 // вернёт true, если был submit с указанной формы
-bool formSub(имя);              // вернёт true, если был submit с форм, url которых начинается с name
-String formName();              // получить имя теукщей submit формы
-
-// ============== REQUEST =============
-bool request();         // вернёт true, если был http запрос
-bool request(url);      // вернёт true, если был http запрос на указанный url
-
-// =============== CLICK ==============
-bool click();                   // вернёт true, если был клик по (кнопка, чекбокс, свитч, слайдер, селектор)
-bool click(имя);                // вернёт true, если был клик по указанному элементу
-String clickName();             // получить имя теукщего кликнутого компонента
-
-bool clickDown(имя);            // вернёт true, если кнопка была нажата
-bool clickUp(имя);              // вернёт true, если кнопка была отпущена
-// =============== UPDATE ==============
-bool update();                  // вернёт true, если было обновление
-bool update(имя);               // вернёт true, если было update с указанного компонента
-String updateName();            // вернёт имя обновлённого компонента
-
-// автоматическое обновление. Отправит значение из указанной переменной
-// Вернёт true в момент обновления
-bool updateString(имя, String& f);
-bool updateInt(имя, int f);
-bool updateFloat(имя, float f, int dec = 2);
-bool updateCheck(имя, bool f);
-bool updateDate(имя, GPdate f);
-bool updateTime(имя, GPtime f);
-bool updateColor(имя, GPcolor f);
-bool updateSelected(имя, int f);
-
-bool updateLog(const String& n, GPlog& log);
-
-// =============== ANSWER ==============
-void answer(const String& s;    // отправить ответ на обновление
-void answer(GPcolor col);       // ответ с цветом
-void answer(GPdate date);       // ответ с датой
-void answer(GPtime time);       // ответ со временем
-void answer(int v);             // ответ с числом
-void answer(float v, uint8_t dec);          // ответ с float и кол-вом знаков
-void answer(int16_t* v, int am);            // массив int размерностью am, для графика
-void answer(int16_t* v, int am, int dec);   // + делитель
-
 // =============== UPLOAD ==============
 bool upload();                  // вернёт true, если был запрос на загрузку файла
 bool upload(имя);               // вернёт true, если был запрос на загрузку файла с указанной кнопки
@@ -458,58 +412,9 @@ void sendFile(File file);       // отправить файл
 void sendFile(имя);             // отправить файл
 void downloadAuto(bool mode);   // автоматическое скачивание файла по uri (по умолч. выкл, false)
 
-// ================ URI =================
-String uri();                   // адрес текущей страницы
-bool uri(uri);                  // true если uri совпадает
-bool root();                    // открыта главная страница сайта /
-
-// ========= ПОЛУЧЕНИЕ ЗНАЧЕНИЙ ==========
-// ОПАСНЫЕ ФУНКЦИИ (не проверяют есть ли запрос). Конвертируют и возвращают значение
-String getString(имя);          // получить String строку с компонента
-int getInt(имя);                // получить число с компонента
-float getFloat(имя);            // получить float с компонента
-bool getCheck(имя);             // получить состояние чекбокса
-GPdate getDate(имя);            // получить дату с компонента
-GPtime getTime(имя);            // получить время с компонента
-GPcolor getColor(имя);          // получить цвет с компонента
-int getSelected(имя);           // получить номер выбранного пункта в дроплисте
-
-// вариант без имени (нулевой аргумент), опрашивать только в условии, например if (p.click("name")) Serial.println(p.getString())
-String getString();             // получить String строку с компонента
-int getInt();                   // получить число с компонента
-float getFloat();               // получить float с компонента
-bool getCheck();                // получить состояние чекбокса
-GPdate getDate();               // получить дату с компонента
-GPtime getTime();               // получить время с компонента
-GPcolor getColor();             // получить цвет с компонента
-int getSelected();              // получить номер выбранного пункта в дроплисте
-
-// БЕЗОПАСНЫЕ ФУНКЦИИ (проверяют запрос). Копируют данные из запроса в переменную
-// вернёт true, если имя компонента есть в запросе. Можно использовать для form() и click()
-bool copyStr(имя, char* t);
-bool copyString(имя, String& t);
-bool copyInt(имя, int& t);
-bool copyFloat(имя, float& t);
-bool copyCheck(имя, bool& t);
-bool copyDate(имя, GPdate& t);
-bool copyTime(имя, GPtime& t);
-bool copyColor(имя, GPcolor& t);
-bool copySelected(имя, int& t);
-
-// для автоматического опроса click
-bool clickStr(имя, char* t);
-bool clickString(имя, String& t);
-bool clickInt(имя, int& t);
-bool clickFloat(имя, float& t);
-bool clickCheck(имя, bool& t);
-bool clickDate(имя, GPdate& t);
-bool clickTime(имя, GPtime& t);
-bool clickColor(имя, GPcolor& t);
-bool clickSelected(имя, int& t);
-
 // ============= IP REMOTE CLIENT ============
 IPAddress clientIP();                               // вернёт IP адрес клиента
-bool clientFromNet(IPAddress NetIP, uint8_t mask);   // вернёт true, если IP адрес клиента принадлежит указанной сети
+bool clientFromNet(IPAddress NetIP, uint8_t mask);  // вернёт true, если IP адрес клиента принадлежит указанной сети
 
 // ================= ВЕБ-ЛОГ =================
 GPlog();                    // пустой конструктор
@@ -555,6 +460,107 @@ ESP8266WebServer/WebServer server;
 #define GP_NO_OTA           // убрать поддержку OTA обновления прошивки
 #define GP_NO_UPLOAD        // убрать поддержку загрузки файлов на сервер
 #define GP_NO_DOWNLOAD      // убрать поддержку скачивания файлов с сервера
+```
+</details>
+
+<details>
+<summary>Класс GyverPortal. Парсинг действий</summary>
+
+```cpp
+
+// ================ URI =================
+String uri();                   // адрес текущей страницы
+bool uri(uri);                  // true если uri совпадает
+bool root();                    // открыта главная страница сайта /
+
+// =============== FORM ===============
+bool form();                    // вернёт true, если было нажатие на любой submit
+bool form(имя);                 // вернёт true, если был submit с указанной формы
+bool formSub(имя);              // вернёт true, если был submit с форм, url которых начинается с name
+String formName();              // получить имя теукщей submit формы
+
+// ============== REQUEST =============
+bool request();         // вернёт true, если был http запрос
+bool request(url);      // вернёт true, если был http запрос на указанный url
+
+// =============== CLICK ==============
+bool click();                   // вернёт true, если был клик по (кнопка, чекбокс, свитч, слайдер, селектор)
+bool click(имя);                // вернёт true, если был клик по указанному элементу
+String clickName();             // получить имя теукщего кликнутого компонента
+
+bool clickDown(имя);            // вернёт true, если кнопка была нажата
+bool clickUp(имя);              // вернёт true, если кнопка была отпущена
+// =============== UPDATE ==============
+bool update();                  // вернёт true, если было обновление
+bool update(имя);               // вернёт true, если было update с указанного компонента
+String updateName();            // вернёт имя обновлённого компонента
+
+// автоматическое обновление. Отправит значение из указанной переменной
+// Вернёт true в момент обновления
+bool updateString(имя, String& f);
+bool updateInt(имя, int f);
+bool updateFloat(имя, float f, int dec = 2);
+bool updateCheck(имя, bool f);
+bool updateDate(имя, GPdate f);
+bool updateTime(имя, GPtime f);
+bool updateColor(имя, GPcolor f);
+bool updateSelected(имя, int f);
+
+bool updateLog(const String& n, GPlog& log);
+
+// =============== ANSWER ==============
+void answer(const String& s;    // отправить ответ на обновление
+void answer(GPcolor col);       // ответ с цветом
+void answer(GPdate date);       // ответ с датой
+void answer(GPtime time);       // ответ со временем
+void answer(int v);             // ответ с числом
+void answer(float v, uint8_t dec);          // ответ с float и кол-вом знаков
+void answer(int16_t* v, int am);            // массив int размерностью am, для графика
+void answer(int16_t* v, int am, int dec);   // + делитель
+
+// ========= ПОЛУЧЕНИЕ ЗНАЧЕНИЙ ==========
+// ОПАСНЫЕ ФУНКЦИИ (не проверяют есть ли запрос). Конвертируют и возвращают значение
+String getString(имя);          // получить String строку с компонента
+int getInt(имя);                // получить число с компонента
+float getFloat(имя);            // получить float с компонента
+bool getCheck(имя);             // получить состояние чекбокса
+GPdate getDate(имя);            // получить дату с компонента
+GPtime getTime(имя);            // получить время с компонента
+GPcolor getColor(имя);          // получить цвет с компонента
+int getSelected(имя);           // получить номер выбранного пункта в дроплисте
+
+// вариант без имени (нулевой аргумент), опрашивать только в условии, например if (p.click("name")) Serial.println(p.getString())
+String getString();             // получить String строку с компонента
+int getInt();                   // получить число с компонента
+float getFloat();               // получить float с компонента
+bool getCheck();                // получить состояние чекбокса
+GPdate getDate();               // получить дату с компонента
+GPtime getTime();               // получить время с компонента
+GPcolor getColor();             // получить цвет с компонента
+int getSelected();              // получить номер выбранного пункта в дроплисте
+
+// БЕЗОПАСНЫЕ ФУНКЦИИ (проверяют запрос). Копируют данные из запроса в переменную
+// вернёт true, если имя компонента есть в запросе. Можно использовать для form() и click()
+bool copyStr(имя, char* t);
+bool copyString(имя, String& t);
+bool copyInt(имя, int& t);
+bool copyFloat(имя, float& t);
+bool copyCheck(имя, bool& t);
+bool copyDate(имя, GPdate& t);
+bool copyTime(имя, GPtime& t);
+bool copyColor(имя, GPcolor& t);
+bool copySelected(имя, int& t);
+
+// для автоматического опроса click
+bool clickStr(имя, char* t);
+bool clickString(имя, String& t);
+bool clickInt(имя, int& t);
+bool clickFloat(имя, float& t);
+bool clickCheck(имя, bool& t);
+bool clickDate(имя, GPdate& t);
+bool clickTime(имя, GPtime& t);
+bool clickColor(имя, GPcolor& t);
+bool clickSelected(имя, int& t);
 ```
 </details>
 
