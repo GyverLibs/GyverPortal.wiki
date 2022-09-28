@@ -2,7 +2,7 @@
 Полный список функций, констант и инструментов библиотеки
 
 <details>
-<summary>Функции конструктора</summary>
+<summary>Конструктор GP</summary>
 
 ```cpp
 // ======== СОЗДАНИЕ СТРАНИЦЫ ========
@@ -364,7 +364,7 @@ GP_MAKE_SPOILER(txt, style, args);
 </details>
 
 <details>
-<summary>Методы класса</summary>
+<summary>Класс GyverPortal</summary>
 
 ```cpp
 // =============== СИСТЕМА ==============
