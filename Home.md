@@ -670,7 +670,7 @@ PGM_P GPgetAlign(GPalign a);    // получить align для flex
 
 ### Таблица поддержки режимов работы компонентами
 
-| Компонент/Вызов | form() | click() | update() | Парсинг (getX, copyX, updateX, clickX) |
+| Компонент | form() | click() | update() | Парсинг (getX, copyX, updateX, clickX) |
 | --------------- |:------:|:-------:|:--------:|:---|
 | TITLE           |        |         |    ✔    |  |
 | LABEL           |        |         |    ✔    |  |
