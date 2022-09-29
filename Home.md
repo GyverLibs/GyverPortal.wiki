@@ -401,7 +401,8 @@ bool upload();                  // вернёт true, если был запро
 bool upload(имя);               // вернёт true, если был запрос на загрузку файла с указанной кнопки
 void saveFile(File file);       // установить файл для загрузки
 void saveFile(имя);             // установить файл для загрузки
-bool uploadEnd();               // вернёт true, если завершена загрузка файла
+bool uploadEnd();               // вернёт true, если загрузка файла завершена
+bool uploadAbort();             // вернёт true, если загрузка файла прервана
 String& uploadName();           // имя формы загрузки файла
 String& fileName();             // имя файла при загрузке
 void uploadAuto(bool mode);     // автоматическая загрузка файла по uri (по умолч. выкл, false)
