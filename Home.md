@@ -544,6 +544,7 @@ int getSelected();              // получить номер выбранно�
 // БЕЗОПАСНЫЕ ФУНКЦИИ (проверяют запрос). Копируют данные из запроса в переменную
 // вернёт true, если имя компонента есть в запросе. Можно использовать для form() и click()
 bool copyStr(имя, char* t);
+bool copyStr(имя, char* t, int len);  // + размер массива
 bool copyString(имя, String& t);
 bool copyInt(имя, int& t);
 bool copyFloat(имя, float& t);
@@ -555,6 +556,7 @@ bool copySelected(имя, int& t);
 
 // для автоматического опроса click
 bool clickStr(имя, char* t);
+bool clickStr(имя, char* t, int len);  // + размер массива
 bool clickString(имя, String& t);
 bool clickInt(имя, int& t);
 bool clickFloat(имя, float& t);
