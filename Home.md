@@ -670,27 +670,27 @@ PGM_P GPgetAlign(GPalign a);    // получить align для flex
 
 ### Таблица поддержки режимов работы компонентами
 
-| Компонент/Вызов | form() | click() | update() |
-| --------------- |:------:|:-------:|:--------:|
-| TITLE           |        |         |    ✔    |
-| LABEL           |        |         |    ✔    |
-| LABEL_BLOCK     |        |         |    ✔    |
-| SPAN            |        |         |    ✔    |
-| BUTTON          |        |   ✔     |         |
-| BUTTON_MINI     |        |   ✔     |         |
-| NUMBER          |   ✔   |   ✔     |    ✔    |
-| NUMBER_F        |   ✔   |   ✔     |    ✔    |
-| TEXT            |   ✔   |   ✔     |    ✔    |
-| PASS            |   ✔   |   ✔     |    ✔    |
-| AREA            |   ✔   |   ✔     |    ✔    |
-| CHECK           |   ✔   |   ✔     |    ✔    |
-| SWITCH          |   ✔   |   ✔     |    ✔    |
-| DATE            |   ✔   |   ✔     |    ✔    |
-| TIME            |   ✔   |   ✔     |    ✔    |
-| COLOR           |   ✔   |   ✔     |    ✔    |
-| SLIDER          |   ✔   |   ✔     |    ✔    |
-| SPINNER         |   ✔   |   ✔     |    ✔    |
-| SELECT          |   ✔   |   ✔     |    ✔    |
-| LED_RED         |   ✔   |          |    ✔    |
-| LED_GREEN       |   ✔   |          |    ✔    |
-| LED             |   ✔   |          |    ✔    |
+| Компонент/Вызов | form() | click() | update() | Парсинг (getX, copyX, updateX, clickX) |
+| --------------- |:------:|:-------:|:--------:|:--------:|
+| TITLE           |        |         |    ✔    |  |
+| LABEL           |        |         |    ✔    |  |
+| LABEL_BLOCK     |        |         |    ✔    |  |
+| SPAN            |        |         |    ✔    |  |
+| BUTTON          |        |   ✔     |         |  |
+| BUTTON_MINI     |        |   ✔     |         |  |
+| NUMBER          |   ✔   |   ✔     |    ✔    | Int  |
+| NUMBER_F        |   ✔   |   ✔     |    ✔    | Float  |
+| TEXT            |   ✔   |   ✔     |    ✔    | Str, String  |
+| PASS            |   ✔   |   ✔     |    ✔    | Str, String  |
+| AREA            |   ✔   |   ✔     |    ✔    | Str, String  |
+| CHECK           |   ✔   |   ✔     |    ✔    | Bool  |
+| SWITCH          |   ✔   |   ✔     |    ✔    | Bool  |
+| DATE            |   ✔   |   ✔     |    ✔    | Date  |
+| TIME            |   ✔   |   ✔     |    ✔    | Time  |
+| COLOR           |   ✔   |   ✔     |    ✔    | Color  |
+| SLIDER          |   ✔   |   ✔     |    ✔    | Int, Float  |
+| SPINNER         |   ✔   |   ✔     |    ✔    | Int, Float  |
+| SELECT          |   ✔   |   ✔     |    ✔    | Int  |
+| LED_RED         |   ✔   |          |    ✔    |  |
+| LED_GREEN       |   ✔   |          |    ✔    |  |
+| LED             |   ✔   |          |    ✔    |  |
