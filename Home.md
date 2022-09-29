@@ -502,7 +502,7 @@ String updateName();            // вернёт имя обновлённого 
 bool updateString(имя, String& f);
 bool updateInt(имя, int f);
 bool updateFloat(имя, float f, int dec = 2);
-bool updateCheck(имя, bool f);
+bool updateBool(имя, bool f);
 bool updateDate(имя, GPdate f);
 bool updateTime(имя, GPtime f);
 bool updateColor(имя, GPcolor f);
@@ -525,7 +525,7 @@ void answer(int16_t* v, int am, int dec);   // + делитель
 String getString(имя);          // получить String строку с компонента
 int getInt(имя);                // получить число с компонента
 float getFloat(имя);            // получить float с компонента
-bool getCheck(имя);             // получить состояние чекбокса
+bool getBool(имя);              // получить состояние чекбокса/свитча
 GPdate getDate(имя);            // получить дату с компонента
 GPtime getTime(имя);            // получить время с компонента
 GPcolor getColor(имя);          // получить цвет с компонента
@@ -535,7 +535,7 @@ int getSelected(имя);           // получить номер выбранн
 String getString();             // получить String строку с компонента
 int getInt();                   // получить число с компонента
 float getFloat();               // получить float с компонента
-bool getCheck();                // получить состояние чекбокса
+bool getBool();                 // получить состояние чекбокса/свитча
 GPdate getDate();               // получить дату с компонента
 GPtime getTime();               // получить время с компонента
 GPcolor getColor();             // получить цвет с компонента
@@ -548,7 +548,7 @@ bool copyStr(имя, char* t, int len);  // + размер массива
 bool copyString(имя, String& t);
 bool copyInt(имя, int& t);
 bool copyFloat(имя, float& t);
-bool copyCheck(имя, bool& t);
+bool copyBool(имя, bool& t);
 bool copyDate(имя, GPdate& t);
 bool copyTime(имя, GPtime& t);
 bool copyColor(имя, GPcolor& t);
@@ -560,7 +560,7 @@ bool clickStr(имя, char* t, int len);  // + размер массива
 bool clickString(имя, String& t);
 bool clickInt(имя, int& t);
 bool clickFloat(имя, float& t);
-bool clickCheck(имя, bool& t);
+bool clickBool(имя, bool& t);
 bool clickDate(имя, GPdate& t);
 bool clickTime(имя, GPtime& t);
 bool clickColor(имя, GPcolor& t);
