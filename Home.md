@@ -668,6 +668,20 @@ PGM_P GPgetAlign(GPalign a);    // получить align для flex
 ```
 </details>
 
+<details>
+<summary>OTA update</summary>
+В объекте класса GyverPortal живёт объект OTA класса CustomOTAUpdate. К нему можно применить:
+
+```cpp
+void attachUpdateBuild(void (*handler)(bool UpdateEnd, const String& UpdateError);   // подключить функцию-билдер страницы OTA update
+void detachUpdateBuild();     // отключить функцию-билдер страницы OTA update
+void attachBeforeRestart(void (*handler)());     // подключить функцию, которая вызывается перед рестартом платы
+void detachBeforeRestart();     // подключить функцию, которая вызывается перед рестартом платы
+void attachAbort(void (*handler)());   // подключить функцию, которая вызывается при прерывании загрузки обновления
+void detachAbort();      // подключить функцию, которая вызывается при прерывании загрузки обновления
+```
+</details>
+
 ### Таблица поддержки режимов работы компонентами
 
 | Компонент | form() | click() | update() | Парсинг (getX, copyX, clickX) |
