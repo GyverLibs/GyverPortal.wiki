@@ -675,9 +675,11 @@ PGM_P GPgetAlign(GPalign a);    // получить align для flex
 | TITLE           |        |         |    ✔    |
 | LABEL           |        |         |    ✔    |
 | LABEL_BLOCK     |        |         |    ✔    |
+| SPAN            |        |         |    ✔    |
 | BUTTON          |        |   ✔     |         |
 | BUTTON_MINI     |        |   ✔     |         |
 | NUMBER          |   ✔   |   ✔     |    ✔    |
+| NUMBER_F        |   ✔   |   ✔     |    ✔    |
 | TEXT            |   ✔   |   ✔     |    ✔    |
 | PASS            |   ✔   |   ✔     |    ✔    |
 | AREA            |   ✔   |   ✔     |    ✔    |
