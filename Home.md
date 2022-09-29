@@ -506,7 +506,6 @@ bool updateBool(имя, bool f);
 bool updateDate(имя, GPdate f);
 bool updateTime(имя, GPtime f);
 bool updateColor(имя, GPcolor f);
-bool updateSelected(имя, int f);
 
 bool updateLog(const String& n, GPlog& log);
 
@@ -529,7 +528,6 @@ bool getBool(имя);              // получить состояние чек
 GPdate getDate(имя);            // получить дату с компонента
 GPtime getTime(имя);            // получить время с компонента
 GPcolor getColor(имя);          // получить цвет с компонента
-int getSelected(имя);           // получить номер выбранного пункта в дроплисте
 
 // вариант без имени (нулевой аргумент), опрашивать только в условии, например if (p.click("name")) Serial.println(p.getString())
 String getString();             // получить String строку с компонента
@@ -539,7 +537,6 @@ bool getBool();                 // получить состояние чекб�
 GPdate getDate();               // получить дату с компонента
 GPtime getTime();               // получить время с компонента
 GPcolor getColor();             // получить цвет с компонента
-int getSelected();              // получить номер выбранного пункта в дроплисте
 
 // БЕЗОПАСНЫЕ ФУНКЦИИ (проверяют запрос). Копируют данные из запроса в переменную
 // вернёт true, если имя компонента есть в запросе. Можно использовать для form() и click()
@@ -552,7 +549,6 @@ bool copyBool(имя, bool& t);
 bool copyDate(имя, GPdate& t);
 bool copyTime(имя, GPtime& t);
 bool copyColor(имя, GPcolor& t);
-bool copySelected(имя, int& t);
 
 // для автоматического опроса click
 bool clickStr(имя, char* t);           // переписать в char массив
@@ -564,7 +560,6 @@ bool clickBool(имя, bool& t);
 bool clickDate(имя, GPdate& t);
 bool clickTime(имя, GPtime& t);
 bool clickColor(имя, GPcolor& t);
-bool clickSelected(имя, int& t);
 ```
 </details>
 
