@@ -1,7 +1,8 @@
 # Документация GyverPortal v3
-### Полный список функций, констант и инструментов библиотеки
+## Полный список функций, констант и инструментов библиотеки
+### Конструктор GP
 <details>
-<summary>Конструктор GP</summary>
+<summary>Система</summary>
 
 ```cpp
 // ======== СОЗДАНИЕ СТРАНИЦЫ ========
@@ -60,7 +61,7 @@ GP.RELOAD(имя);                     // скрытый блок перезаг
 </details>
 
 <details>
-<summary>Конструктор. Форматирование и дизайн</summary>
+<summary>Форматирование и дизайн</summary>
 
 ```cpp
 // ========== ФОРМАТИРОВАНИЕ =========
@@ -136,7 +137,7 @@ String GP.ICON_FILE(uri, размер);   // отобразить иконку �
 </details>
 
 <details>
-<summary>Конструктор. Компоненты</summary>
+<summary>Компоненты</summary>
 
 ```cpp
 // ========== ИНДИКАТОРЫ ============
@@ -332,7 +333,7 @@ GP.SEND_P(pgm код);                 // добавить свой код на 
 </details>
 
 <details>
-<summary>Конструктор. Константы</summary>
+<summary>Константы</summary>
 
 ```cpp
 // =============== ЦВЕТА ==============
@@ -358,7 +359,7 @@ GP_BLACK
 </details>
 
 <details>
-<summary>Конструктор. Макросы</summary>
+<summary>Макросы</summary>
 
 ```cpp
 GP_MAKE_FORM(act, subm, args);
@@ -391,8 +392,9 @@ GP_MAKE_SPOILER(txt, style, args);
 ```
 </details>
 
+### Класс GyverPortal
 <details>
-<summary>GyverPortal. Система</summary>
+<summary>Система</summary>
 
 ```cpp
 // =============== СИСТЕМА ==============
@@ -494,7 +496,7 @@ ESP8266WebServer/WebServer server;
 </details>
 
 <details>
-<summary>GyverPortal. Парсинг</summary>
+<summary>Парсинг</summary>
 
 ```cpp
 int argLength(имя);             // длина текста в полученном значении
@@ -593,6 +595,7 @@ bool clickColor(имя, GPcolor& t);
 ```
 </details>
 
+### Прочие инструменты
 <details>
 <summary>Хранение и изменение даты GPdate</summary>
 
