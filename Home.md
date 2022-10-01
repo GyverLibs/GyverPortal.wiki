@@ -56,7 +56,13 @@ GP.CONFIRM(имя, текст, период);     // + период обновл
 
 // ============== RELOAD =============
 GP.RELOAD(имя);                     // скрытый блок перезагрузки страницы. Добавь его имя в UPDATE и ответь 1 на update, чтобы обновить страницу
+```
+</details>
 
+<details>
+<summary>Конструктор. Форматирование и дизайн</summary>
+
+```cpp
 // ========== ФОРМАТИРОВАНИЕ =========
 GP.BREAK();                         // перенести строку
 GP.HR();                            // горизонтальная линия-разделитель
@@ -120,6 +126,19 @@ GP.LABEL_BLOCK(текст, имя, цвет);   // + цвет из списка 
 
 GP.HINT(имя, текст);                // всплывающая подсказка с текстом "текст" для элемента "имя". Вызывать после добавления компонента
 
+// ============= ИКОНКИ =============
+GP.ICON_SUPPORT();                  // добавить поддержку иконок FontAwesome (требуется подключение к Интренет)
+String GP.ICON(имя);                // вставка иконки FontAwesome. Имена - https://fontawesome.com/v4/icons/ , указывать без "fa", например "cloud"
+String GP.ICON(имя, размер);        // + размер (int) в пикселях
+
+String GP.ICON_FILE(uri, размер);   // отобразить иконку из файла SPIFFS (должнен быть настроен download), размер int в px
+```
+</details>
+
+<details>
+<summary>Конструктор. Компоненты</summary>
+
+```cpp
 // ========== ИНДИКАТОРЫ ============
 GP.LED(имя);                        // зелёный - вкл, красный - выкл
 GP.LED(имя, состояние);             // + состояние (bool)
@@ -129,13 +148,6 @@ GP.LED_GREEN(имя, состояние);       // + состояние (bool)
 
 GP.LED_RED(имя);                    // красный - вкл, чёрный - выкл
 GP.LED_RED(имя, состояние);         // + состояние (bool)
-
-// ============= ИКОНКИ =============
-GP.ICON_SUPPORT();                  // добавить поддержку иконок FontAwesome (требуется подключение к Интренет)
-String GP.ICON(имя);                // вставка иконки FontAwesome. Имена - https://fontawesome.com/v4/icons/ , указывать без "fa", например "cloud"
-String GP.ICON(имя, размер);        // + размер (int) в пикселях
-
-String GP.ICON_FILE(uri, размер);   // отобразить иконку из файла SPIFFS (должнен быть настроен download), размер int в px
 
 // ============= ФОРМА ==============
 GP.FORM_BEGIN(имя);                 // начать форму с именем (имя)
@@ -316,8 +328,14 @@ GP.JS_BOTTOM();                     // нижний блок JS скриптов
 
 GP.SEND(код);                       // добавить свой код на страницу ("строка", F("строка"), String)
 GP.SEND_P(pgm код);                 // добавить свой код на страницу (PGM_P, PROGMEM)
+```
+</details>
 
-// ============ ЦВЕТА ===========
+<details>
+<summary>Конструктор. Константы</summary>
+
+```cpp
+// =============== ЦВЕТА ==============
 // цвет с постфиксом _B - яркий
 GP_RED
 GP_RED_B
@@ -336,9 +354,13 @@ GP_ORANGE
 GP_ORANGE_B
 GP_GRAY
 GP_BLACK
+```
+</details>
 
+<details>
+<summary>Конструктор. Макросы</summary>
 
-// ============= МАКРОСЫ =============
+```cpp
 GP_MAKE_FORM(act, subm, args);
 
 GP_MAKE_GRID(args);
@@ -370,7 +392,7 @@ GP_MAKE_SPOILER(txt, style, args);
 </details>
 
 <details>
-<summary>Класс GyverPortal</summary>
+<summary>GyverPortal. Система</summary>
 
 ```cpp
 // =============== СИСТЕМА ==============
@@ -472,7 +494,7 @@ ESP8266WebServer/WebServer server;
 </details>
 
 <details>
-<summary>Класс GyverPortal. Парсинг действий</summary>
+<summary>GyverPortal. Парсинг</summary>
 
 ```cpp
 int argLength(имя);             // длина текста в полученном значении
