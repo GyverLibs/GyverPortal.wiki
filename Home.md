@@ -1,6 +1,5 @@
 # Документация GyverPortal v3
-## Полный список функций, констант и инструментов библиотеки
-### Конструктор GP
+## Конструктор GP
 <details>
 <summary>Система</summary>
 
@@ -440,7 +439,7 @@ GP_MAKE_SPOILER(txt, style, args);
 ```
 </details>
 
-### Класс GyverPortal
+## Класс GyverPortal
 <details>
 <summary>Система</summary>
 
@@ -643,7 +642,7 @@ bool clickColor(имя, GPcolor& t);
 ```
 </details>
 
-### Прочие инструменты
+## Прочие инструменты
 <details>
 <summary>Хранение и изменение даты GPdate</summary>
 
@@ -763,7 +762,7 @@ void detachAbort();      // подключить функцию, которая 
 ```
 </details>
 
-### Таблица поддержки режимов работы компонентами
+## Таблица поддержки режимов работы компонентами
 
 | Компонент | form() | click() | update() | Парсинг (getX, copyX, clickX) |
 | ------------ |:------:|:-------:|:--------:|:---|
