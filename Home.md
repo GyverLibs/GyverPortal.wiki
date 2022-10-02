@@ -564,8 +564,8 @@ bool root();                    // открыта главная страниц�
 // =============== FORM ===============
 bool form();                    // вернёт true, если было нажатие на любой submit
 bool form(имя);                 // вернёт true, если был submit с указанной формы
-bool formSub(имя);              // вернёт true, если был submit с форм, url которых начинается с name
-String formName();              // получить имя теукщей submit формы
+bool formSub(имя);              // вернёт true, если имя формы НАЧИНАЕТСЯ с указанного
+String formName();              // получить имя текущей submit формы
 
 // ============== REQUEST =============
 bool request();         // вернёт true, если был http запрос
@@ -574,13 +574,18 @@ bool request(url);      // вернёт true, если был http запрос 
 // =============== CLICK ==============
 bool click();                   // вернёт true, если был клик по (кнопка, чекбокс, свитч, слайдер, селектор)
 bool click(имя);                // вернёт true, если был клик по указанному элементу
-String clickName();             // получить имя теукщего кликнутого компонента
+String clickName();             // получить имя текущего кликнутого компонента
+bool clickSub(имя);             // вернёт true, если имя кликнутого компонента НАЧИНАЕТСЯ с указанного
 
 bool clickDown(имя);            // вернёт true, если кнопка была нажата
+bool clickDownSub(имя);         // имя компонента НАЧИНАЕТСЯ с указанного
 bool clickUp(имя);              // вернёт true, если кнопка была отпущена
+bool clickUpSub(имя);           // имя компонента НАЧИНАЕТСЯ с указанного
+
 // =============== UPDATE ==============
 bool update();                  // вернёт true, если было обновление
 bool update(имя);               // вернёт true, если было update с указанного компонента
+bool updateSub(имя);            // вернёт true, если имя обновляемого компонента НАЧИНАЕТСЯ с указанного
 String updateName();            // вернёт имя обновлённого компонента
 
 // автоматическое обновление. Отправит значение из указанной переменной
@@ -741,6 +746,9 @@ int GPinList(const String& s, const String& list);
 
 // получить строку, которая входит в список list "val1,val2,val3" под номером idx
 String GPlistIdx(int idx, const String& li);
+
+// + указать свой разделитель
+String GPlistIdx(int idx, const String& li, char div);
 
 // получить тип файла (вида image/png) по его пути uri
 String GPfileType(const String& uri);
