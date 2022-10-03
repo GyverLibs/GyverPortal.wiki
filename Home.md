@@ -438,6 +438,7 @@ GP_MAKE_JQ_UPDATE(name, args);
 GP_MAKE_JQ_UPDATE(name, prd, args);
 
 GP_MAKE_NAV_BLOCK(args);
+GP_MAKE_NAV_BLOCK(name, pos, args);
 
 GP_MAKE_SPOILER(txt, args);
 GP_MAKE_SPOILER(txt, style, args);
