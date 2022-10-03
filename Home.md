@@ -564,6 +564,8 @@ int argLength();
 // ================ URI =================
 String uri();                   // адрес текущей страницы
 bool uri(uri);                  // true если uri совпадает
+bool uriSub(const String& s);   // true если uri начинается с
+String uriNameSub(int idx = 1); // вернёт часть uri, находящейся под номером idx после разделителя /
 bool root();                    // открыта главная страница сайта /
 
 // =============== FORM ===============
