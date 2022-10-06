@@ -1,3 +1,5 @@
+> Документация в разработке, часть ссылок пока никуда не ведут
+
 - Введение
   - [Список функций](https://github.com/GyverLibs/GyverPortal/wiki)
   - [Как это работает](https://github.com/GyverLibs/GyverPortal/wiki/%D0%9A%D0%B0%D0%BA-%D1%8D%D1%82%D0%BE-%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D0%B5%D1%82)
