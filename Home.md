@@ -1,11 +1,10 @@
-[![Foo](https://img.shields.io/badge/ENGLISH-VERSION-blueviolet.svg?style=flat-square)](https://github-com.translate.goog/GyverLibs/GyverPortal/wiki?_x_tr_sl=ru&_x_tr_tl=en)
-
 # Документация GyverPortal v3
 - **Эта страница** - список всех функций и методов библиотеки. Подробную информацию по использованию смотри на остальных страницах
 - **Оглавление** ищи *справа* на полной версии сайта и *снизу* на мобильной
 - **Примеры** есть [в папке](https://github.com/GyverLibs/GyverPortal/tree/main/examples/demos) с библиотекой
+- **Документация в разработке, информация постепенно добавляется**
 
-> Документация в разработке
+[![Foo](https://img.shields.io/badge/ENGLISH-VERSION-blueviolet.svg?style=flat-square)](https://github-com.translate.goog/GyverLibs/GyverPortal/wiki?_x_tr_sl=ru&_x_tr_tl=en)
 
 ## Конструктор GP
 <details>
