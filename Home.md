@@ -695,7 +695,7 @@ void decode(String str);    // обновить из строки вида yyyy-
 <summary>Хранение и изменение времени GPtime</summary>
 
 ```cpp
-// структура для хранения даты GPtime
+// структура для хранения времени GPtime
 // переменные
 uint8_t hour, minute, second;
 
