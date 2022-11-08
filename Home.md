@@ -523,6 +523,14 @@ M_TR(...);
 GP_ALS(...);
 
 M_BLOCK(args);
+M_BLOCK(type, args);
+M_BLOCK(type, width, args);
+M_BLOCK(type, width, text, args);
+M_BLOCK(type, width, text, st, args);
+
+/*
+// устарело
+M_BLOCK(args);
 M_BLOCK(width, args);
 
 M_BLOCK_TAB(text, args);
@@ -533,6 +541,7 @@ M_BLOCK_THIN(args);
 M_BLOCK_THIN(width, args);
 M_BLOCK_THIN_TAB(text, args);
 M_BLOCK_THIN_TAB(text, width, args);
+*/
 
 M_JQ_UPDATE(name, args);
 M_JQ_UPDATE(name, prd, args);
