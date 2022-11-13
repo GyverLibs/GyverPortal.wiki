@@ -6,6 +6,9 @@
 
 [![Foo](https://img.shields.io/badge/ENGLISH-VERSION-blueviolet.svg?style=flat-square)](https://github-com.translate.goog/GyverLibs/GyverPortal/wiki?_x_tr_sl=ru&_x_tr_tl=en)
 
+## Обновление
+Если вы используете загрузку скриптов и стилей из SPIFFS (через действие download), то после обновления прошивки нужно обязательно почистить кэш браузера!
+
 ## Конструктор GP
 <details>
 <summary>Система</summary>
