@@ -530,7 +530,7 @@ M_BLOCK(args);
 M_BLOCK(type, args);
 M_BLOCK(type, width, args);
 M_BLOCK(type, width, text, args);
-M_BLOCK(type, width, text, st, args);
+M_BLOCK(type, width, text, style, args);
 
 /*
 // устарело
