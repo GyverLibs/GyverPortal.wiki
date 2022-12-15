@@ -8,7 +8,7 @@
 
 ## Конструктор GP
 <details>
-<summary>GP. Система</summary>
+<summary>Система</summary>
 
 ```cpp
 // ======== СОЗДАНИЕ СТРАНИЦЫ ========
@@ -75,7 +75,7 @@ GP.ONLINE_CHECK(период);            // + период проверки в 
 </details>
 
 <details>
-<summary>GP. Форматирование и дизайн</summary>
+<summary>Форматирование и дизайн</summary>
 
 ```cpp
 // ========== ФОРМАТИРОВАНИЕ =========
@@ -172,7 +172,7 @@ GP.SPOILER_END();                   // завершить спойлер
 </details>
 
 <details>
-<summary>GP. Подписи</summary>
+<summary>Подписи</summary>
 
 ```cpp
 // ============ ИМЯ ОКНА ============
@@ -211,7 +211,7 @@ GP.HINT(имя, текст);                // всплывающая подск
 </details>
 
 <details>
-<summary>GP. Иконки</summary>
+<summary>Иконки</summary>
 
 ```cpp
 // ============= ИКОНКИ =============
@@ -247,7 +247,7 @@ GP.ICON_FILE_BUTTON(имя, uri_иконки, размер, цвет);
 </details>
 
 <details>
-<summary>GP. Popup</summary>
+<summary>Popup</summary>
 
 ```cpp
 // ============= POP UP =============
@@ -268,7 +268,7 @@ GP.CONFIRM(имя, текст);             // Ответь на update цифр
 </details>
 
 <details>
-<summary>GP. Ввод-вывод текста</summary>
+<summary>Ввод-вывод текста</summary>
 
 ```cpp
 // ============== ВВОД ==============
@@ -327,7 +327,7 @@ GP.AREA_LOG(лог, строк, период, ширина); // + ширина �
 </details>
 
 <details>
-<summary>GP. Форма</summary>
+<summary>Форма</summary>
 
 ```cpp
 // ============= ФОРМА ==============
@@ -363,7 +363,7 @@ GP.FORM_SUBMIT(имя, текст, имя hidden, значение hidden, цв�
 </details>
 
 <details>
-<summary>GP. Файлы</summary>
+<summary>Файлы</summary>
 
 ```cpp
 // ============= ФАЙЛЫ =============
@@ -401,7 +401,7 @@ GP.CAM_STREAM(ширина, порт);        // + порт, такой же к�
 </details>
 
 <details>
-<summary>GP. Кнопки</summary>
+<summary>Кнопки</summary>
 
 ```cpp
 // ============= КНОПКА =============
@@ -448,7 +448,7 @@ GP.BUTTON_MINI_DOWNLOAD(ссылка, текст, цвет, ширина);   // 
 </details>
 
 <details>
-<summary>GP. Индикаторы и выключатели</summary>
+<summary>Индикаторы и выключатели</summary>
 
 ```cpp
 // ========== ИНДИКАТОРЫ ============
@@ -475,7 +475,7 @@ GP.SWITCH(имя, состояние, цвет, откл);  // + режим "т�
 </details>
 
 <details>
-<summary>GP. Выбор и настройка</summary>
+<summary>Выбор и настройка</summary>
 
 ```cpp
 // ============ ДАТА-ВРЕМЯ ===========
@@ -532,7 +532,7 @@ GP.setSpinnerPeriod(период);        // период изменения з�
 </details>
 
 <details>
-<summary>GP. Графики</summary>
+<summary>Графики</summary>
 
 ```cpp
 // ============== ГРАФИКИ ==============
@@ -555,7 +555,7 @@ GP.AJAX_PLOT_DARK(имя, подписи, к-во осей, к-во точек �
 </details>
 
 <details>
-<summary>GP. Custom</summary>
+<summary>Custom</summary>
 
 ```cpp
 // ============== КАСТОМ ==============
@@ -581,7 +581,7 @@ GP.SEND_P(pgm код);                 // добавить свой код на 
 </details>
 
 <details>
-<summary>GP. Цвета</summary>
+<summary>Цвета</summary>
 
 ```cpp
 // =============== ЦВЕТА ==============
@@ -609,7 +609,7 @@ GP_WHITE
 </details>
 
 <details>
-<summary>GP. Canvas</summary>
+<summary>Canvas</summary>
 
 ```cpp
 // =============== CANVAS ===============
@@ -627,7 +627,7 @@ GP.CANVAS_END();                        // закончить и отправи�
 </details>
 
 <details>
-<summary>GP. Макросы</summary>
+<summary>Макросы</summary>
 
 ```cpp
 M_FORM(act, subm, args);
@@ -686,7 +686,7 @@ M_SPOILER(txt, style, args);
 
 ## Класс GyverPortal
 <details>
-<summary>GyverPortal. Система</summary>
+<summary>Система</summary>
 
 ```cpp
 // ============== СИСТЕМА =============
@@ -736,7 +736,7 @@ bool tick();                    // тикер портала, вызывать �
 </details>
 
 <details>
-<summary>GyverPortal. Файлы</summary>
+<summary>Файлы</summary>
 
 ```cpp
 // =============== UPLOAD ==============
@@ -781,7 +781,7 @@ String renamePathTo();      // новое имя (путь) файла
 </details>
 
 <details>
-<summary>GyverPortal. Лог</summary>
+<summary>Лог</summary>
 
 ```cpp
 // ================= ВЕБ-ЛОГ =================
@@ -800,7 +800,7 @@ bool available();           // есть данные для чтения
 </details>
 
 <details>
-<summary>GyverPortal. Список обновления</summary>
+<summary>Список обновления</summary>
 
 ```cpp
 // ========== СПИСОК АВТООБНОВЛЕНИЯ ==========
@@ -823,7 +823,7 @@ T_COLOR     - целое 4 байта, для цвета
 </details>
 
 <details>
-<summary>GyverPortal. Публичные объекты</summary>
+<summary>Публичные объекты</summary>
 
 ```cpp
 // ============ ПУБЛИЧНЫЕ ОБЪЕКТЫ ============
@@ -836,7 +836,7 @@ ESP8266WebServer/WebServer server;
 </details>
 
 <details>
-<summary>GyverPortal. Дефайны настроек</summary>
+<summary>Дефайны настроек</summary>
 
 ```cpp
 // ========== ДЕФАЙНЫ НАСТРОЕК ==========
@@ -850,7 +850,7 @@ ESP8266WebServer/WebServer server;
 </details>
 
 <details>
-<summary>GyverPortal. Парсинг</summary>
+<summary>Парсинг</summary>
 
 ```cpp
 int argLength();
@@ -977,7 +977,7 @@ bool copy(объект);      // был запрос на имя объекта 
 
 ## Canvas
 <details>
-<summary>Canvas. Система</summary>
+<summary>Система</summary>
 
 ```cpp
 // Инициализация
@@ -988,7 +988,7 @@ GPcanvas(size);     // указать размер буфера [int] (умол�
 </details>
 
 <details>
-<summary>Canvas. Processing-like API</summary>
+<summary>Processing-like API</summary>
 
 `цвет` в данной реализации может задаваться как:
 - Строка с веб-цветом: "red", "#abc1230", "rgb(10,30,255)"
@@ -1048,7 +1048,7 @@ void textAlign(PGM_P h, PGM_P v);
 </details>
 
 <details>
-<summary>Canvas. HTML API</summary>
+<summary>HTML API</summary>
 
 ```cpp
 // цвет заполнения: "red", "#abc1230", "rgb(10,30,255)"
