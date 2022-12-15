@@ -1472,17 +1472,42 @@ PGM_P GPgetAlign(GPalign a);    // получить align для flex
 </details>
 
 <details>
-<summary>OTA update</summary>
+<summary>OTA Update</summary>
 В объекте класса GyverPortal живёт объект OTA класса CustomOTAUpdate. К нему можно применить:
 
 ```cpp
-void attachUpdateBuild(void (*handler)(bool UpdateEnd, const String& UpdateError);   // подключить функцию-билдер страницы OTA update
-void detachUpdateBuild();                       // отключить функцию-билдер страницы OTA update
-void attachBeforeRestart(void (*handler)());    // подключить функцию, которая вызывается перед рестартом платы
-void detachBeforeRestart();             // подключить функцию, которая вызывается перед рестартом платы
-void attachAbort(void (*handler)());    // подключить функцию, которая вызывается при прерывании загрузки обновления
-void detachAbort();         // подключить функцию, которая вызывается при прерывании загрузки обновления
-String error();             // вывести описание ошибки (например в label)
+// включить авторизацию
+void enableAuth(const String& login, const String& pass);
+
+// выключить авторизацию
+void disableAuth();
+
+// подключить функцию-билдер страницы OTA update
+void attachUpdateBuild(void (*handler)(bool UpdateEnd, const String& UpdateError));
+
+// отключить функцию-билдер страницы OTA update
+void detachUpdateBuild();
+
+// подключить функцию которая вызывается перед рестартом платы
+void attachBeforeRestart(void (*handler)());
+
+// отключить функцию которая вызывается перед рестартом платы
+void detachBeforeRestart();
+
+// подключить функцию которая вызывается при прерывании загрузки обновления
+void attachAbort(void (*handler)());
+
+// отключить функцию которая вызывается при прерывании загрузки обновления
+void detachAbort();
+
+// подключить функцию которая вызывается при ошибке
+void attachError(void (*handler)(const String& UpdateError));
+
+// отключить функцию которая вызывается при ошибке
+void detachError();
+
+// вывести описание ошибки (например в label)
+String error();
 ```
 </details>
 
