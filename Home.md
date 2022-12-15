@@ -658,21 +658,6 @@ M_BLOCK(type, width, args);
 M_BLOCK(type, width, text, args);
 M_BLOCK(type, width, text, style, args);
 
-/*
-// устарело
-M_BLOCK(args);
-M_BLOCK(width, args);
-
-M_BLOCK_TAB(text, args);
-M_BLOCK_TAB(text, width, args);
-M_BLOCK_TAB(text, width, style, args);
-
-M_BLOCK_THIN(args);
-M_BLOCK_THIN(width, args);
-M_BLOCK_THIN_TAB(text, args);
-M_BLOCK_THIN_TAB(text, width, args);
-*/
-
 M_JQ_UPDATE(name, args);
 M_JQ_UPDATE(name, prd, args);
 
@@ -993,7 +978,8 @@ GPcanvas(size);     // указать размер буфера [int] (умол�
 `цвет` в данной реализации может задаваться как:
 - Строка с веб-цветом: "red", "#abc1230", "rgb(10,30,255)"
 - Три канала цвета: `(uint8_t r, uint8_t g, uint8_t b)`
-- Три канала (+ прозрачность): `(uint32_t hex)`
+- Три канала (+ прозрачность): `(uint8_t r, uint8_t g, uint8_t b, uint8_t a)`
+- 24 (RGB) / 32 (RGBA) битный цвет: `(uint32_t hex)`
 
 ```cpp
 // ================= BACKGROUND ====================
