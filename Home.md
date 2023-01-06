@@ -56,7 +56,7 @@ GP.JQ_UPDATE_END();                     // закончить обновляем
 GP.RELOAD(имя);                     // скрытый блок перезагрузки страницы. Добавь его "имя" в UPDATE и ответь 1 на update, чтобы обновить страницу
 GP.RELOAD_CLICK(список);            // клик по указанным в списке компонентам перезагружает страницу [пример: "id1,id2,id5"]
 
-GP.setReloadTimeout(таймаут);       // задержка перезагрузки страницы для RELOAD-механизма, мс [int] (умолч. 200)
+GP.setTimeout(таймаут);             // таймаут ожадания ответа сервера, мс [int] (умолч. 1000)
 
 // =============== INFO ==============
 GP_VERSION;                         // строка с версией библиотеки GyverPortal [const char*]
@@ -66,6 +66,7 @@ GP.FILE_MANAGER(FS, путь);          // + указать путь, по ко�
 
 GP.SYSTEM_INFO();                   // таблица с системной информацией
 GP.SYSTEM_INFO(версия);             // + версия вашей программы (в таблице появится строка Version с указанным текстом), [строка]
+GP.SYSTEM_INFO(версия, ширина);     // + ширина строкой "100px", "25%" и так далее [строка]
 
 GP.setTimeUpdatePeriod(период);     // период запроса обновления времени для systemTime/Date, мс [uint32_t] (умолч. 10*60*1000ul)
 
@@ -175,6 +176,8 @@ GP.TD(выравнивание, объед. столб);                  // + �
 GP.TD(выравнивание, объед. столб, объед. строк);    // + объединение строк [int] (умолч. 1, т.е. без объединения)
 Прототип: GP.TD(GP_CENTER, 1, 1);
 
+GP.TABLE_BORDER(вкл)        // включить отображение границ [bool] (умолч. 0, выкл)
+
 // ============== СПОЙЛЕР =============
 GP.SPOILER_BEGIN(текст);            // начать спойлер
 GP.SPOILER_BEGIN(текст, цвет);      // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
@@ -195,19 +198,26 @@ GP.PAGE_TITLE(текст, имя);          // + имя для update. Текс�
 GP.TITLE(текст);                    // заголовок
 GP.TITLE(текст, имя);               // + имя компонента (для update())
 GP.TITLE(текст, имя, цвет);         // + цвет из списка (см. GP. Цвета) (умолч. GP_DEFAULT) или цвет в формате PSTR("#rrggbb")
+GP.TITLE(текст, имя, цвет, размер);             // + размер в пикселях [int] (умолч. 0, по факту 24px)
+GP.TITLE(текст, имя, цвет, размер, жирный);     // + жирный текст [bool] (умолч. 0)
 
-GP.LABEL(текст);                    // подпись (для кнопок, полей, чекбоксов итд)
-GP.LABEL(текст, имя);               // + имя компонента (для update())
-GP.LABEL(текст, имя, цвет);         // + цвет из списка (см. GP. Цвета) (умолч. GP_DEFAULT) или цвет в формате PSTR("#rrggbb")
+GP.LABEL(текст);                        // подпись (для кнопок, полей, чекбоксов итд)
+GP.LABEL(текст, имя);                   // + имя компонента (для update())
+GP.LABEL(текст, имя, цвет);             // + цвет из списка (см. GP. Цвета) (умолч. GP_DEFAULT) или цвет в формате PSTR("#rrggbb")
+GP.LABEL(текст, имя, цвет, размер);     // + размер в пикселях [int] (умолч. 0, по факту 20px)
+GP.LABEL(текст, имя, цвет, размер, жирный);             // + жирный текст [bool] (умолч. 0)
+GP.LABEL(текст, имя, цвет, размер, жирный, перенос);    // + перенос тескта [bool] (умолч. 0)
+
+GP.LABEL_BLOCK(текст);              // яркий текстовый лейбл
+GP.LABEL_BLOCK(текст, имя);         // + имя компонента (для update())
+GP.LABEL_BLOCK(текст, имя, цвет);   // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
+GP.LABEL_BLOCK(текст, имя, цвет, размер);           // + размер в пикселях [int] (умолч. 0, по факту 18px)
+GP.LABEL_BLOCK(текст, имя, цвет, размер, жирный);   // + жирный текст [bool] (умолч. 0)
 
 GP.SPAN(текст);                     // просто текст
 GP.SPAN(текст, выравнивание);       // + выравнивание (GP_CENTER, GP_LEFT, GP_RIGHT, GP_JUSTIFY), умолч. GP_CENTER
 GP.SPAN(текст, выравнивание, имя);  // + имя компонента (для update())
 GP.SPAN(текст, выравнивание, имя, цвет);  // + цвет из списка (см. GP. Цвета) (умолч. GP_DEFAULT) или цвет в формате PSTR("#rrggbb")
-
-GP.LABEL_BLOCK(текст);              // яркий текстовый лейбл
-GP.LABEL_BLOCK(текст, имя);         // + имя компонента (для update())
-GP.LABEL_BLOCK(текст, имя, цвет);   // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
 
 GP.PLAIN(текст);                    // просто текст
 GP.PLAIN(текст, имя);               // + имя компонента (для update())
@@ -317,11 +327,14 @@ GP.PASS(имя, подсказка, текст, ширина, макс. длин
 GP.PASS(имя, подсказка, текст, ширина, макс. длина, паттерн, откл);     // + режим "только чтение" - true [bool] (умолч. false)
 Прототип: GP.PASS("", "", "", "", 0, "", false);
 
+GP.PASS_EYE(...);   // то же самое, но с "глазом"!
+
 GP.AREA(имя);                               // многострочное поле для ввода текста
 GP.AREA(имя, высота);                       // + высота в количестве строк [int] (умолч. 1)
 GP.AREA(имя, высота, текст);                // + отображаемый текст [строка]
-GP.AREA(имя, высота, текст, откл);          // + режим "только чтение" - true [bool] (умолч. false)
-Прототип: GP.AREA("", 1, "", false);
+GP.AREA(имя, высота, текст, ширина);        // + ширина строкой "100px", "25%" и так далее [строка] (умолч. "")
+GP.AREA(имя, высота, текст, ширина, откл);  // + режим "только чтение" - true [bool] (умолч. false)
+Прототип: GP.AREA("", 1, "", "", false);
 
 // =============== LOG ==============
 GP.AREA_LOG();                      // окно лога
@@ -407,7 +420,7 @@ GP.EMBED(ссылка, ширина);           // + ширина строкой
 GP.EMBED(ссылка, ширина, высота);   // + высота строкой
 
 GP.CAM_STREAM();                    // окно стрима с камеры (файл CamStream.h, пример esp32-stream)
-GP.CAM_STREAM(ширина);              // + ширина в пикселях [int] (умолч. 500)
+GP.CAM_STREAM(ширина);              // + ширина в пикселях [int] (умолч. 500) или [строка] "100px", "25%" итд
 GP.CAM_STREAM(ширина, порт);        // + порт, такой же как в cam_stream_begin [int] (умолч. 90)
 ```
 </details>
@@ -466,6 +479,7 @@ GP.BUTTON_MINI_DOWNLOAD(ссылка, текст, цвет, ширина);   // 
 // ========== ИНДИКАТОРЫ ============
 GP.LED(имя);                        // зелёный - вкл, красный - выкл
 GP.LED(имя, состояние);             // + состояние [bool]
+GP.LED(имя, состояние, цвет);       // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
 
 GP.LED_GREEN(имя);                  // зелёный - вкл, чёрный - выкл
 GP.LED_GREEN(имя, состояние);       // + состояние [bool]
@@ -517,6 +531,13 @@ GP.SELECT(имя, список, активный, нумерация, откл, 
 // - Массив String[], последняя строка должна быть пустой!
 // - Массив char**, последняя строка должна быть пустой! (напр. char* names[] = {"p1", "p2", ""})
 
+// ============== РАДИО ==============
+GP.RADIO(имя, номер);                           // радио кнопка с номером (0, 1, 2...)
+GP.RADIO(имя, номер, значение);                 // + значение [int] выбранного пункта
+GP.RADIO(имя, номер, значение, цвет);           // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
+GP.RADIO(имя, номер, значение, цвет, откл);     // + режим "только чтение" - true [bool] (умолч. false)
+Прототип: GP.RADIO("", 0, 0, GP_DEFAULT, 0)
+
 // ============== СЛАЙДЕР ==============
 GP.SLIDER(имя);
 GP.SLIDER(имя, значение);                                       // слайдер 0..100
@@ -536,8 +557,9 @@ GP.SPINNER(имя, значение, мин, макс);                         
 GP.SPINNER(имя, значение, мин, макс, шаг);                      // + шаг (умолч. 1), поддерживает  [int/float]
 GP.SPINNER(имя, значение, мин, макс, шаг, знаков);              // + кол-во знаков после запятой [int] (умолч. 0)
 GP.SPINNER(имя, значение, мин, макс, шаг, знаков, цвет);        // + цвет из списка (см. GP. Цвета) (умолч. GP_GREEN) или цвет в формате PSTR("#rrggbb")
-GP.SPINNER(имя, значение, мин, макс, шаг, знаков, цвет, откл);  // + режим "только чтение" - true [bool] (умолч. false)
-Прототип: GP.SPINNER("", 0, NAN, NAN, 1, 0, GP_GREEN, 0);
+GP.SPINNER(имя, значение, мин, макс, шаг, знаков, цвет, ширина);        // + ширина строкой "100px", "25%" и так далее [строка] (умолч. "")
+GP.SPINNER(имя, значение, мин, макс, шаг, знаков, цвет, ширина, откл);  // + режим "только чтение" - true [bool] (умолч. false)
+Прототип: GP.SPINNER("", 0, NAN, NAN, 1, 0, GP_GREEN, "", 0);
 
 GP.setSpinnerPeriod(период);        // период изменения значения при удержании кнопки спиннера, мс [int] (умолч. 200)
 ```
@@ -611,6 +633,7 @@ GP_CYAN_B
 GP_GREEN
 GP_GREEN_B
 GP_YELLOW
+GP_YELLOW_B
 GP_ORANGE
 GP_ORANGE_B
 GP_GRAY
@@ -694,6 +717,9 @@ void start("host", port);       // запуск с поддержкой mDNS и 
 void stop();                    // остановить портал
 bool state();                   // проверить, запущен ли портал
 
+bool online();                      // проверить, подключен ли клиент (браузер)
+void onlineTimeout(uint16_t prd);   // установить таймаут онлайна (умолч. 1500)
+    
 void setBufferSize(int sz);     // задать размер буфера страницы, байт (умолч. 1000)
 
 void setFS(fs::FS *useFS);      // подключить файловую систему (&LittleFS, &SPIFFS, &SD...)
@@ -704,6 +730,8 @@ void clearCache();              // сбросить кеш встроенных 
 // ============ АВТОРИЗАЦИЯ ============
 void enableAuth(char* login, char* pass);   // включить авторизацию по логину-паролю
 void disableAuth();                         // отключить авторизацию
+const char* login();                        // получить логин авторизации
+const char* pass();                         // получить пароль авторизации
 
 // ================ OTA ================
 void enableOTA();                       // подключить OTA обновление по адресу /ota_update
@@ -893,6 +921,17 @@ bool clickDate(имя, GPdate& t);
 bool clickTime(имя, GPtime& t);
 bool clickColor(имя, GPcolor& t);
 
+// для вызова в условии
+bool clickStr(char* t);
+bool clickStr(char* t, int len);
+bool clickString(String& t);
+bool clickInt(int& t);
+bool clickFloat(float& t);
+bool clickBool(bool& t);
+bool clickDate(GPdate& t);
+bool clickTime(GPtime& t);
+bool clickColor(GPcolor& t);
+
 // =============== HOLD ================
 bool hold();                    // вернёт true, если статус удержания кнопки изменился (нажата/отпущена)
 bool hold(имя);                 // вернёт true, если кнопка удерживается
@@ -967,6 +1006,16 @@ bool copyBool(имя, bool& t);
 bool copyDate(имя, GPdate& t);
 bool copyTime(имя, GPtime& t);
 bool copyColor(имя, GPcolor& t);
+
+// ОПАСНЫЕ (для вызова в условии)
+bool copyStr(char* t, int len = 0);
+bool copyString(String& t);
+bool copyInt(int& t);
+bool copyFloat(float& t);
+bool copyBool(bool& t);
+bool copyDate(GPdate& t);
+bool copyTime(GPtime& t);
+bool copyColor(GPcolor& t);
 
 bool copy(объект);      // был запрос на имя объекта с формы, значение обновлено
 ```
@@ -1203,20 +1252,30 @@ void restore();
 <summary>Объекты</summary>
 
 ```cpp
-GP_TITLE(const char* n = nullptr, const String& t = "", PGM_P st = GP_DEFAULT);
+GP_TITLE
+    GP_TITLE(const char* n = nullptr, const String& t = "", PGM_P st = GP_DEFAULT, int s = 0, bool b = 0);
     const char* name;
     String text;
     PGM_P style;
+    int size;
+    bool bold;
     
-GP_LABEL(const char* n = nullptr, const String& t = "", PGM_P st = GP_DEFAULT);
+GP_LABEL
+    GP_LABEL(const char* n = nullptr, const String& t = "", PGM_P st = GP_DEFAULT, int s = 0, bool b = 0, bool w = 0);
     const char* name;
     String text;
     PGM_P style;
+    int size;
+    bool bold;
+    bool wrap;
 
-GP_LABEL_BLOCK(const char* n = nullptr, const String& t = "", PGM_P st = GP_GREEN);
+GP_LABEL_BLOCK
+    GP_LABEL_BLOCK(const char* n = nullptr, const String& t = "", PGM_P st = GP_GREEN, int s = 0, bool b = 0);
     const char* name;
     String text;
     PGM_P style;
+    int size;
+    bool bold;
 
 GP_LED(const char* n = nullptr, bool st = 0);
     const char* name;
@@ -1276,7 +1335,8 @@ GP_TEXT(const char* n = nullptr, const String& place = "", const String& txt = "
     String pattern;
     bool disabled;
 
-GP_PASS(const char* n = nullptr, const String& place = "", const String& txt = "", const String& w = "", int maxl = 0, const String& pat = "", bool dis = false);
+GP_PASS
+    GP_PASS(const char* n = nullptr, const String& place = "", const String& txt = "", const String& w = "", int maxl = 0, const String& pat = "", bool dis = false, bool e = false);
     const char* name;
     String placeholder;
     String text;
@@ -1284,11 +1344,14 @@ GP_PASS(const char* n = nullptr, const String& place = "", const String& txt = "
     int maxlen;
     String pattern;
     bool disabled;
+    bool eye;
 
-GP_AREA(const char* n = nullptr, int r = 1, const String& txt = "", bool dis = false);
+GP_AREA 
+    GP_AREA(const char* n = nullptr, int r = 1, const String& txt = "", const String& w = "", bool dis = false);
     const char* name;
     int rows;
     String text;
+    String width;
     bool disabled;
 
 GP_CHECK(const char* n = nullptr, bool sta = 0, PGM_P st = GP_GREEN, bool dis = false);
@@ -1321,7 +1384,8 @@ GP_COLOR(const char* n, GPcolor c, bool dis = false);
     GPcolor color;
     bool disabled;
 
-GP_SPINNER(const char* n = nullptr, float v = 0, float mn = NAN, float mx = NAN, float stp = 1, uint8_t dec = 0, PGM_P st = GP_GREEN, bool dis = 0);
+GP_SPINNER
+    GP_SPINNER(const char* n = nullptr, float v = 0, float mn = NAN, float mx = NAN, float stp = 1, uint8_t dec = 0, PGM_P st = GP_GREEN, const String& w = "", bool dis = 0);
     const char* name;
     float value;
     float min;
@@ -1329,6 +1393,7 @@ GP_SPINNER(const char* n = nullptr, float v = 0, float mn = NAN, float mx = NAN,
     float step;
     uint8_t decimals;
     PGM_P style;
+    String width;
     bool disabled;
 
 GP_SLIDER(const char* n = nullptr, float val = 0, float mn = 0, float mx = 10, float stp = 1, uint8_t dec = 0, PGM_P st = GP_GREEN, bool dis = false, bool oninp = 0);
@@ -1383,6 +1448,7 @@ GPdate(String str);                     // из строки вида yyyy-mm-dd
 // методы
 void set(int nyear, int nmonth, int nday);     // установить
 String encode();            // преобразовать в строку вида yyyy-mm-dd
+String encodeDMY();         // преобразовать в строку вида dd.mm.yyyy
 void decode(String str);    // обновить из строки вида yyyy-mm-dd
 ```
 </details>
@@ -1537,6 +1603,7 @@ String error();
 | SLIDER       |   ✔   |   ✔     |    ✔    | Int, Float  |
 | SPINNER      |   ✔   |   ✔     |    ✔    | Int, Float  |
 | SELECT       |   ✔   |   ✔     |    ✔    | Int  |
+| RADIO        |   ✔   |   ✔     |    ✔    | Int  |
 | LED_RED      |   ✔   |          |    ✔    |  |
 | LED_GREEN    |   ✔   |          |    ✔    |  |
 | LED          |   ✔   |          |    ✔    |  |
