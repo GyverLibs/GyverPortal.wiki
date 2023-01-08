@@ -1415,6 +1415,14 @@ GP_SELECT(const char* n = nullptr, const String& lst = "", int sel = 0, bool num
     bool disabled;
     bool reload;
     String getValue();
+
+GP_RADIO
+    GP_RADIO(const char* n = nullptr, int nm = 0, int v = -1, PGM_P st = GP_DEFAULT, bool dis = 0);
+    const char* name;
+    int num;
+    int value;
+    PGM_P style;
+    bool disabled;
 ```
 </details>
 
