@@ -1435,7 +1435,7 @@ void cam_stream_begin();            // запустить стрим на 90 п�
 void cam_stream_begin(порт);        // + указать порт [int]
 
 String cam_stream_window();         // окно стрим для вставки в страницу
-String cam_stream_window(ширина);   // + ширина в пикселях [int]
+String cam_stream_window(ширина);   // + ширина в пикселях [int] или [строка] "300px", "80%" итд
 ```
 </details>
 
