@@ -6,6 +6,10 @@
 
 [![Foo](https://img.shields.io/badge/ENGLISH-VERSION-blueviolet.svg?style=flat-square)](https://github-com.translate.goog/GyverLibs/GyverPortal/wiki?_x_tr_sl=ru&_x_tr_tl=en)
 
+> 
+> ##Обратите внимание на новую библиотеку [GyverHUB](https://github.com/GyverLibs/GyverHUB) - это как GyverPortal, только сильно проще, удобнее, работает через Интернет и интегрируется с умным домом!
+> 
+
 ## Конструктор GP
 <details>
 <summary>Система</summary>
